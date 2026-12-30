@@ -1,0 +1,81 @@
+name: String lights
+products:
+  - id: ey6nevs5gaj456n1
+    manufacturer: Atomi
+    model: AT1326
+entities:
+  - entity: light
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+      - id: 2
+        type: string
+        name: color_mode
+        mapping:
+          - dps_val: white
+            value: white
+          - dps_val: colour
+            value: hs
+          - dps_val: scene1
+            value: Strobe
+          - dps_val: scene2
+            value: Fade
+          - dps_val: scene3
+            value: Pulse
+          - dps_val: scene4
+            value: Blink
+          - dps_val: scene5
+            value: Chase
+          - dps_val: scene6
+            value: Christmas
+          - dps_val: scene7
+            value: America
+          - dps_val: scene8
+            value: Pick 2
+          - dps_val: scene9
+            value: Multi
+      - id: 3
+        type: integer
+        name: brightness
+        range:
+          min: 0
+          max: 255
+      - id: 4
+        type: integer
+        name: unknown_4
+      - id: 5
+        type: hex
+        name: rgbhsv
+        format:
+          - name: r
+            bytes: 1
+          - name: g
+            bytes: 1
+          - name: b
+            bytes: 1
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 1
+            range:
+              min: 0
+              max: 255
+          - name: v
+            bytes: 1
+            range:
+              min: 0
+              max: 255
+  - entity: text
+    # Colors used by the Pick 2 effect
+    translation_key: scene
+    category: config
+    hidden: true
+    dps:
+      - id: 101
+        type: hex
+        name: value
+        optional: true
