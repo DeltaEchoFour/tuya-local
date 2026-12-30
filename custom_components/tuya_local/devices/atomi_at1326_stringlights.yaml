@@ -14,7 +14,7 @@ entities:
         name: color_mode
         mapping:
           - dps_val: white
-            value: white
+            value: color_temp
           - dps_val: colour
             value: hs
           - dps_val: scene1
@@ -43,7 +43,14 @@ entities:
           max: 255
       - id: 4
         type: integer
-        name: unknown_4
+        name: color_temp
+        range:
+          min: 0
+          max: 255
+        mapping:
+          - target_range:
+              min: 2700
+              max: 6500
       - id: 5
         type: hex
         name: rgbhsv
